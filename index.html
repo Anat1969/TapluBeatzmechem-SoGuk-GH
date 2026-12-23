@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סו ג'וק: היד מטפלת</title>
+<meta name="description" content="מצביעים על הכאב בגוף, והיד מראה איפה לטפל. מפת ההתאמה של סו ג'וק.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <button class="logo" id="logoBtn" aria-label="כריכה" title="כריכה"></button>
+  <a class="name" href="#/treat" data-go="treat">סו ג'וק <span>היד מטפלת</span></a>
+  <nav class="tabs" aria-label="דפים">
+    <button data-go="learn">פתיחה</button>
+    <button data-go="treat" class="on">טיפול</button>
+    <button data-go="quiz">תרגול</button>
+    <button data-go="diary">יומן</button>
+  </nav>
+</header>
+
+<!-- כריכה -->
+<section class="cover" id="cover" hidden>
+  <div class="cover-art" id="coverArt"></div>
+  <div class="cover-text">
+    <p class="kicker">סו ג'וק, לפי פרופ' פארק ג'ה וו</p>
+    <h1>היד היא גוף קטן</h1>
+    <p class="haiku">כף יד נפתחת<br>כל הגוף מקופל בה<br>אני מטפלת בי</p>
+    <p class="vision"><b>החזון:</b> להיות רופאת הבית של עצמי, בגוף ובנפש.<br><b>המטרה:</b> להצביע על כאב, ולדעת בתוך שניות איפה ביד לטפל.</p>
+    <div class="row">
+      <button class="btn dark" data-go="learn">פתיחה</button>
+      <button class="btn" data-go="treat">ישר לטיפול</button>
+      <button class="btn" id="shareBtn">שיתוף</button>
+    </div>
+  </div>
+</section>
+
+<!-- טיפול -->
+<main class="page" id="treat">
+  <div class="ask">
+    <h1>איפה כואב? <mark>היד תראה איפה לטפל</mark></h1>
+    <form id="askForm" class="askbox">
+      <input id="askInput" type="text" autocomplete="off" placeholder="כתבי או אמרי: ברך ימין, כאב ראש, גב תחתון, בחילה">
+      <button type="button" class="sq" id="micBtn" title="להגיד בקול" aria-label="להגיד בקול">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+      <button class="btn dark">מצאי</button>
+    </form>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="work">
+    <div class="stage" id="stage">
+      <svg class="link" id="link" aria-hidden="true"></svg>
+      <div class="fig">
+        <div class="tag red">כאב <span>בגוף</span></div>
+        <div class="flip" id="bodyBox"></div>
+        <div class="seg" id="bodySeg">
+          <button data-v="front" class="on">חזית</button><button data-v="back">גב</button>
+        </div>
+      </div>
+      <div class="fig">
+        <div class="tag green">טיפול <span>ביד</span></div>
+        <div class="flip" id="handBox"></div>
+        <div class="seg two">
+          <span id="handSeg"><button data-h="R" class="on">יד ימין</button><button data-h="L">יד שמאל</button></span>
+          <span id="viewSeg"><button data-v="palm" class="on">כף היד</button><button data-v="back">גב היד</button></span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="card" id="card"></aside>
+  </div>
+</main>
+
+<!-- פתיחה: השיטה -->
+<main class="page" id="learn" hidden>
+  <div class="learn-top">
+    <div>
+      <p class="kicker">הקונספט</p>
+      <h1>היד היא <mark>גוף קטן</mark></h1>
+      <p class="lead">בקוריאנית <b>סו</b> היא יד ו<b>ג'וק</b> היא רגל. פרופ' <b>פארק ג'ה וו</b> פרסם את השיטה בשנות השמונים: לכל מקום בגוף יש <b>נקודת התאמה</b> ביד. מטפלים בנקודה, לא במקום הכואב.</p>
+      <ol class="legend" id="legend"></ol>
+      <p class="hint">עברי על שורה, והצבע יידלק בגוף וביד.</p>
+    </div>
+    <div class="pair" id="learnPair"></div>
+  </div>
+
+  <div class="steps">
+    <article><b class="n">1</b><h3>מצאי</h3><p>לחצי בקצה <b>עיפרון קהה</b> סביב האזור ביד. הנקודה ש<b>כואבת הכי הרבה</b> היא נקודת הטיפול.</p></article>
+    <article><b class="n">2</b><h3>גרי</h3><p>עיסוי בלחיצה, <b>דקה עד שתיים</b>, עד שהנקודה מתחממת והכאב בה נרגע.</p></article>
+    <article><b class="n">3</b><h3>השאירי</h3><p><b>זרע</b> (כוסמת או פלפל שחור) בפלסטר על הנקודה לכמה שעות, ולחיצה קלה מדי פעם.</p></article>
+  </div>
+
+  <div class="notes">
+    <article class="warn">
+      <h3>מתי לא</h3>
+      <ul>
+        <li><b>כאב חדש, חזק או מתמשך:</b> קודם לרופאה.</li>
+        <li><b>פצע, נפיחות או זיהום</b> ביד: לא מטפלים שם.</li>
+        <li><b>אחרי הוצאת בלוטות לימפה</b> בבית השחי: בלי טבעות ופלסטרים הדוקים על היד באותו צד. עובדים על היד השנייה, ושואלים את הצוות המטפל.</li>
+        <li>בלי מחטים ובלי חימום בבערה בבית. אלה למטפל מוסמך.</li>
+      </ul>
+    </article>
+    <article>
+      <h3>כמה לסמוך</h3>
+      <p><span class="lvl f">עובדה</span> כך מלמדת השיטה: אגודל ראש, שתי אצבעות לזרועות, שתיים לרגליים, כף היד לחזית וגב היד לגב.</p>
+      <p><span class="lvl p">פרשנות</span> חלוקת ימין ושמאל בין האצבעות נגזרת כאן מהיגיון המראה. המקורות הפתוחים לא אחידים, ולכן <b>הנקודה הכואבת מכריעה</b>.</p>
+      <p><span class="lvl h">הסתייגות</span> סו ג'וק היא שיטה <b>משלימה</b>. המחקר עליה מועט. היא לא מחליפה אבחון או טיפול רפואי.</p>
+      <p class="src">מקורות: <a target="_blank" rel="noopener" href="https://neurolaunch.com/sujok-therapy/">Neurolaunch</a>, <a target="_blank" rel="noopener" href="https://medindia.net/health/yoga/sujok-about.htm">Medindia</a>, <a target="_blank" rel="noopener" href="https://journal.ugm.ac.id/jcoemph/article/download/66453/33929">כתב עת של אוניברסיטת גדג'ה מדה</a>. לא להתבלבל עם שיטת היד הקוריאנית האחרת, שבה האמה היא הראש (<a target="_blank" rel="noopener" href="https://www.koreajoongangdaily.com/lifestyle/all-in-the-palm-of-your-hand/10528158">JoongAng Daily</a>).</p>
+    </article>
+  </div>
+</main>
+
+<!-- תרגול -->
+<main class="page" id="quiz" hidden>
+  <div class="quiz">
+    <div>
+      <p class="kicker">תרגול</p>
+      <h1>איפה ביד מטפלים ב<mark id="qName"></mark>?</h1>
+      <p class="lead" id="qHint">געי במקום הנכון ביד.</p>
+      <div class="score"><b id="qScore">0</b> נכונות ברצף <span id="qBest"></span></div>
+      <p class="fb" id="qFb"></p>
+      <button class="btn dark" id="qNext">שאלה הבאה</button>
+    </div>
+    <div class="quiz-hand"><div class="flip" id="quizBox"></div><p class="hint" id="qView"></p></div>
+  </div>
+</main>
+
+<!-- יומן -->
+<main class="page" id="diary" hidden>
+  <p class="kicker">יומן</p>
+  <h1 id="dTitle"></h1>
+  <p class="lead" id="dLead"></p>
+  <div class="bars" id="dBars"></div>
+  <ul class="log" id="dLog"></ul>
+  <p class="hint">היומן נשמר <b>רק במכשיר הזה</b>, בלי ענן ובלי כניסה. מידע בריאותי נשאר אצלך. <button class="lnk" id="dClear">מחיקת היומן</button></p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
