@@ -258,7 +258,7 @@ function card() {
   $('#tGo').onclick = timerGo;
   $('#save').onclick = () => {
     const log = load(); log.unshift({ t: Date.now(), n: fullName(S.p, S.side), a: +$('#r1').value, b: +$('#r2').value });
-    localStorage.setItem('sujok-log', JSON.stringify(log.slice(0, 300)));
+    try { localStorage.setItem('sujok-log', JSON.stringify(log.slice(0, 300))); } catch (e) {}
     $('#save').textContent = 'נשמר'; $('#save').disabled = true;
   };
   el.querySelectorAll('[data-side]').forEach(b => (b.onclick = () => select(S.p, b.dataset.side)));
@@ -312,7 +312,7 @@ function go(id) {
   if (id === 'treat') requestAnimationFrame(link);
   if (id === 'diary') diary();
   if (id === 'quiz' && !Q.p) quizNext();
-  if (location.hash !== '#/' + id) history.replaceState(null, '', '#/' + id);
+  if (location.hash !== '#go-' + id) history.replaceState(null, '', '#go-' + id);
   window.scrollTo(0, 0);
 }
 
@@ -347,7 +347,7 @@ function quizTap(z) {
   zf.zones.forEach(id => { const e = box.querySelector(`[data-z="${id}"]`); e.classList.add('on'); ring(e, 'green'); });
   if (!ok) { const e = box.querySelector(`[data-z="${z}"]`); ring(e, 'red'); }
   Q.score = ok ? Q.score + 1 : 0;
-  const best = Math.max(Q.score, +localStorage.getItem('sujok-best') || 0); localStorage.setItem('sujok-best', best);
+  let best = Q.score; try { best = Math.max(Q.score, +localStorage.getItem('sujok-best') || 0); localStorage.setItem('sujok-best', best); } catch (e) {}
   $('#qScore').textContent = Q.score; $('#qBest').textContent = best ? `· שיא: ${best}` : '';
   $('#qFb').className = 'fb ' + (ok ? 'ok' : 'no');
   $('#qFb').innerHTML = (ok ? '<b>נכון.</b> ' : '<b>כמעט.</b> ') + PART[Q.p].where + (isLimb(Q.p) ? ': ' + FINGER[zf.finger] : '') + '.';
@@ -383,7 +383,11 @@ $('#handSeg').onclick = e => { const h = e.target.dataset.h; if (!h) return; S.h
 $('#viewSeg').onclick = e => { const v = e.target.dataset.v; if (!v) return; S.hview = v; S.bview = v === 'palm' ? 'front' : 'back'; if (S.p && !isLimb(S.p)) S.p = null; render(); };
 $('#logoBtn').onclick = () => go('cover');
 $('#qNext').onclick = quizNext;
-$('#dClear').onclick = () => { if (confirm('למחוק את כל היומן מהמכשיר?')) { localStorage.removeItem('sujok-log'); diary(); } };
+$('#dClear').onclick = e => {
+  const b = e.currentTarget;
+  if (b.dataset.sure) { localStorage.removeItem('sujok-log'); delete b.dataset.sure; b.textContent = 'מחיקת היומן'; diary(); }
+  else { b.dataset.sure = 1; b.textContent = 'ללחוץ שוב כדי למחוק את כל היומן'; }
+};
 $('#shareBtn').onclick = async () => {
   const url = location.origin + location.pathname;
   try { if (navigator.share) await navigator.share({ title: document.title, url }); else { await navigator.clipboard.writeText(url); $('#shareBtn').textContent = 'הקישור הועתק'; } } catch (e) {}
@@ -400,7 +404,7 @@ else $('#micBtn').onclick = () => {
   const r = new SR(); r.lang = 'he-IL'; $('#micBtn').classList.add('live');
   r.onresult = ev => { $('#askInput').value = ev.results[0][0].transcript; $('#askForm').requestSubmit(); };
   r.onend = r.onerror = () => $('#micBtn').classList.remove('live');
-  r.start();
+  try { r.start(); } catch (e) { $('#micBtn').classList.remove('live'); }
 };
 $('#chips').innerHTML = [['כאב ראש', 'face'], ['צוואר תפוס', 'nape'], ['כתף', 'shoulder'], ['גב תחתון', 'lowback'], ['בחילה', 'upabd'], ['ברך', 'knee'], ['מתח ונפש', 'mind']]
   .map(([t, p]) => `<button data-chip="${p}">${t}</button>`).join('');
@@ -410,5 +414,5 @@ window.addEventListener('resize', link);
 $('#logoBtn').innerHTML = '<svg viewBox="12 2 246 372">' + handSVG('R', 'palm').replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg>';
 learn();
 render();
-const start = location.hash.replace(/^#\/?/, '');
+const start = location.hash.replace(/^#(go-)?\/?/, '');
 go(['learn', 'treat', 'quiz', 'diary', 'cover'].includes(start) ? start : 'treat');
